@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sayed Hussain — Portfolio</title>
+<meta name="description" content="Personal portfolio of Sayed Hussain — information systems student, developer, and curious mind based in Kuwait." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+/* ── RESET & BASE ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:        #0f0e0d;
+  --bg2:       #161512;
+  --bg3:       #1e1b17;
+  --amber:     #d4922a;
+  --amber-lt:  #f0b85a;
+  --cream:     #f5efe6;
+  --muted:     #8a7f72;
+  --border:    #2e2a24;
+  --font-disp: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --radius:    10px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: var(--amber-lt); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+
+/* ── GEOMETRIC DECORATION ──────────────────────────────────── */
+.geo-pattern {
+  position: absolute;
+  width: 420px; height: 420px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .35;
+}
+.geo-pattern::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+.geo-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 50px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  opacity: .4;
+}
+
+/* ── NAV ───────────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: rgba(15,14,13,.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--font-disp);
+  font-size: 1.25rem;
+  color: var(--amber-lt);
+  letter-spacing: .02em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--cream); text-decoration: none; }
+.nav-cta {
+  padding: .5rem 1.2rem;
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  color: var(--amber) !important;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+.nav-cta:hover { background: var(--amber); color: var(--bg) !important; }
+
+/* ── HERO ──────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative;
+  padding: 8rem 3rem 4rem;
+  overflow: hidden;
+}
+.hero-geo { top: -80px; right: -120px; }
+.hero-geo2 { bottom: -150px; left: -100px; transform: scale(.6); }
+.hero-inner { max-width: 750px; position: relative; z-index: 2; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  color: var(--amber);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp .6s .2s forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--amber);
+}
+.hero-title {
+  font-family: var(--font-disp);
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp .7s .35s forwards;
+}
+.hero-title em { color: var(--amber-lt); font-style: italic; }
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp .7s .5s forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp .7s .65s forwards;
+}
+.btn-primary {
+  padding: .85rem 2rem;
+  background: var(--amber);
+  color: var(--bg);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: .9rem;
+  letter-spacing: .04em;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: var(--amber-lt); transform: translateY(-2px); text-decoration: none; }
+.btn-ghost {
+  padding: .85rem 2rem;
+  border: 1px solid var(--border);
+  color: var(--cream);
+  border-radius: 999px;
+  font-size: .9rem;
+  transition: border-color .2s, transform .15s;
+}
+.btn-ghost:hover { border-color: var(--amber); transform: translateY(-2px); text-decoration: none; }
+
+/* ── AI IMAGE PLACEHOLDER ──────────────────────────────────── */
+.ai-img-block {
+  position: absolute; right: 3rem; top: 50%;
+  transform: translateY(-50%);
+  width: 340px; height: 400px;
+  border: 2px dashed var(--amber);
+  border-radius: var(--radius);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: .75rem;
+  background: rgba(212,146,42,.05);
+  opacity: 0;
+  animation: fadeUp .7s .8s forwards;
+}
+.ai-img-block .ai-label {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  text-align: center;
+  padding: 0 1rem;
+}
+.ai-img-block .ai-icon { font-size: 2.5rem; opacity: .5; }
+.ai-img-block small { color: var(--muted); font-size: .7rem; text-align: center; padding: 0 1.5rem; }
+
+/* ── SECTIONS ──────────────────────────────────────────────── */
+section { padding: 6rem 3rem; }
+.section-tag {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--amber);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  margin-bottom: .75rem;
+  display: flex; align-items: center; gap: .5rem;
+}
+.section-tag::after { content: ''; flex: 1; max-width: 40px; height: 1px; background: var(--amber); }
+.section-title {
+  font-family: var(--font-disp);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.section-sub { color: var(--muted); max-width: 560px; margin-bottom: 3rem; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ── ABOUT ─────────────────────────────────────────────────── */
+#about { background: var(--bg2); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1100px; margin: 0 auto;
+}
+.about-img-wrap {
+  position: relative;
+}
+.about-img-placeholder {
+  width: 100%; aspect-ratio: 4/5;
+  border: 2px dashed var(--amber);
+  border-radius: var(--radius);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem;
+  background: rgba(212,146,42,.04);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.about-img-placeholder span { font-size: 3rem; }
+.about-text p { color: var(--muted); margin-bottom: 1rem; font-size: 1.05rem; }
+.about-text p strong { color: var(--cream); font-weight: 500; }
+.skills-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+.skill-tag {
+  padding: .35rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .8rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: .05em;
+}
+
+/* ── WEB APPS VS WEB SERVICES (Task 1) ─────────────────────── */
+#webtech { background: var(--bg); }
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 1100px; margin: 0 auto 3rem;
+}
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+.card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.card h3 { font-family: var(--font-disp); font-size: 1.3rem; margin-bottom: .75rem; color: var(--amber-lt); }
+.card p { color: var(--muted); font-size: .95rem; }
+.card .examples { margin-top: 1rem; }
+.card .examples li { color: var(--muted); font-size: .88rem; margin-left: 1.2rem; margin-bottom: .3rem; }
+.card .examples li strong { color: var(--cream); }
+.comparison-table {
+  width: 100%; max-width: 1100px; margin: 0 auto;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+.comparison-table th {
+  background: var(--bg3);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 1rem 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.comparison-table td {
+  padding: .9rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.comparison-table tr:hover td { background: var(--bg3); color: var(--cream); }
+
+/* ── PROJECTS ──────────────────────────────────────────────── */
+#projects { background: var(--bg2); }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.project-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.project-card:hover { border-color: var(--amber); transform: translateY(-4px); }
+.project-img {
+  width: 100%; height: 180px;
+  border: 2px dashed var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+  background: var(--bg2);
+  color: var(--muted);
+}
+.project-body { padding: 1.5rem; }
+.project-body h3 { font-family: var(--font-disp); font-size: 1.15rem; margin-bottom: .5rem; }
+.project-body p { color: var(--muted); font-size: .88rem; margin-bottom: 1rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.project-tags span {
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  padding: .2rem .65rem;
+  background: rgba(212,146,42,.12);
+  color: var(--amber);
+  border-radius: 999px;
+}
+
+/* ── QUIZ (Task 3) ─────────────────────────────────────────── */
+#quiz { background: var(--bg); }
+.quiz-wrap {
+  max-width: 680px; margin: 0 auto;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+}
+.quiz-progress {
+  height: 4px;
+  background: var(--border);
+  border-radius: 999px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.quiz-progress-bar {
+  height: 100%;
+  background: var(--amber);
+  border-radius: 999px;
+  transition: width .4s ease;
+}
+.quiz-q {
+  font-family: var(--font-disp);
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+.quiz-counter {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--amber);
+  letter-spacing: .1em;
+  margin-bottom: .5rem;
+}
+.quiz-options { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.5rem; }
+.quiz-opt {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg2);
+  color: var(--cream);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  transition: border-color .15s, background .15s;
+}
+.quiz-opt:hover { border-color: var(--amber); background: rgba(212,146,42,.08); }
+.quiz-opt.correct { border-color: #5cb85c; background: rgba(92,184,92,.12); color: #7fdc7f; }
+.quiz-opt.wrong { border-color: #e05c5c; background: rgba(224,92,92,.1); color: #e07a7a; }
+.quiz-opt:disabled { cursor: default; }
+.quiz-feedback {
+  padding: .85rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: .9rem;
+  display: none;
+  margin-bottom: 1rem;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: rgba(92,184,92,.12); color: #7fdc7f; border: 1px solid rgba(92,184,92,.3); }
+.quiz-feedback.wrong { background: rgba(224,92,92,.1); color: #e07a7a; border: 1px solid rgba(224,92,92,.3); }
+#quiz-next {
+  padding: .75rem 1.75rem;
+  background: var(--amber);
+  color: var(--bg);
+  border: none; border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 500; font-size: .9rem;
+  cursor: pointer;
+  display: none;
+  transition: background .2s;
+}
+#quiz-next:hover { background: var(--amber-lt); }
+#quiz-result { text-align: center; display: none; }
+#quiz-result h3 { font-family: var(--font-disp); font-size: 1.8rem; margin-bottom: .5rem; color: var(--amber-lt); }
+#quiz-result p { color: var(--muted); margin-bottom: 1.5rem; }
+#quiz-restart {
+  padding: .75rem 1.75rem;
+  background: transparent;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: .9rem;
+  transition: background .2s, color .2s;
+}
+#quiz-restart:hover { background: var(--amber); color: var(--bg); }
+.quiz-note {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  background: rgba(212,146,42,.07);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* ── MAP (Task 6 — Google Maps API) ───────────────────────── */
+#map-section { background: var(--bg2); }
+.map-wrap {
+  max-width: 1100px; margin: 0 auto;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.map-wrap iframe { display: block; width: 100%; height: 450px; border: 0; }
+.map-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: .75rem 1.25rem;
+  background: rgba(15,14,13,.8);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  color: var(--muted);
+  letter-spacing: .08em;
+  display: flex; align-items: center; gap: .5rem;
+}
+.map-caption::before { content: '📍'; }
+
+/* ── BLOG ──────────────────────────────────────────────────── */
+#blog { background: var(--bg); }
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.blog-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: border-color .2s;
+}
+.blog-card:hover { border-color: var(--amber); }
+.blog-date {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  color: var(--amber);
+  letter-spacing: .1em;
+  margin-bottom: .75rem;
+}
+.blog-card h3 { font-family: var(--font-disp); font-size: 1.15rem; margin-bottom: .6rem; }
+.blog-card p { color: var(--muted); font-size: .9rem; }
+
+/* ── CONTACT ───────────────────────────────────────────────── */
+#contact { background: var(--bg2); }
+.contact-wrap { max-width: 600px; margin: 0 auto; text-align: center; }
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-disp);
+  font-size: 1.5rem;
+  color: var(--amber-lt);
+  margin-bottom: 2rem;
+}
+.social-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.social-link {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .6rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: .85rem;
+  color: var(--muted);
+  transition: border-color .2s, color .2s;
+}
+.social-link:hover { border-color: var(--amber); color: var(--amber); text-decoration: none; }
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+footer {
+  padding: 2rem 3rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.footer-credits { text-align: right; line-height: 1.5; }
+.footer-credits span { display: block; }
+
+/* ── ANIMATIONS ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 1.5rem; }
+  #hero { padding: 7rem 1.5rem 3rem; }
+  .ai-img-block { display: none; }
+  .about-grid, .cards-grid, .projects-grid, .blog-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">S. Hussain</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#webtech">Web Tech</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ───────────────────────────────────────────────── -->
+<section id="hero">
+  <!-- Geometric decorations -->
+  <div class="geo-pattern hero-geo"></div>
+  <div class="geo-pattern hero-geo2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag">Kuwait · Information Systems</div>
+    <h1 class="hero-title">
+      Sayed<br/>
+      <em>Hussain.</em>
+    </h1>
+    <p class="hero-sub">
+      Student, developer, and curious mind. I build thoughtful digital tools,
+      explore data-driven investing, and find beauty in well-designed systems.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- AI image placeholder (Task 4) -->
+  <div class="ai-img-block" role="img" aria-label="AI-generated portrait of Sayed Hussain, created with Adobe Firefly">
+    <div class="ai-icon">🤖</div>
+    <div class="ai-label">Replace with your<br/>AI-generated image</div>
+    <small>Generate on Adobe Firefly or ChatGPT DALL·E, then swap this placeholder.<br/>Cite as: "Image generated with [tool], 2025."</small>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── ABOUT (Task 2) ─────────────────────────────────────── -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-placeholder" role="img" aria-label="AI-generated profile illustration of Sayed Hussain">
+        <span>🎨</span>
+        <div style="text-align:center;padding:0 2rem;">
+          Place your AI-generated<br/>profile image here<br/>
+          <small style="color:var(--muted);font-size:.65rem;">(Adobe Firefly · ChatGPT DALL·E · Midjourney)</small>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-tag">About Me</div>
+      <h2 class="section-title">Building at the intersection of <em>tech &amp; ideas</em></h2>
+      <p>
+        I'm a <strong>graduate student in Information Systems</strong> at Kuwait University,
+        exploring how technology shapes business, communication, and society.
+      </p>
+      <p>
+        My background spans software development — I built <strong>Qalam (قلم)</strong>, a
+        feature-rich Arabic-first notetaking app — as well as data analysis, 
+        long-term investing in the Kuwait Stock Exchange, and information systems research.
+      </p>
+      <p>
+        I believe that good technology should be <strong>accessible, purposeful, and beautifully made</strong>.
+        This portfolio is a reflection of that belief.
+      </p>
+      <div class="skills-row">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Information Systems</span>
+        <span class="skill-tag">Data Analysis</span>
+        <span class="skill-tag">Web Design</span>
+        <span class="skill-tag">Arabic UX</span>
+        <span class="skill-tag">Research</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── WEB TECH — Task 1: Web Apps vs Web Services ───────── -->
+<section id="webtech">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-tag reveal">Task 1 — Research</div>
+    <h2 class="section-title reveal">Web Applications<br/>vs. Web Services</h2>
+    <p class="section-sub reveal">
+      Understanding the difference between what users interact with and what systems talk to.
+    </p>
+
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="card-icon">🌐</div>
+        <h3>Web Applications</h3>
+        <p>
+          A web application is an interactive software program that users access through a browser.
+          It has a graphical interface and is designed for human interaction.
+          Web apps deliver functionality directly to end-users without requiring installation.
+        </p>
+        <ul class="examples">
+          <li><strong>Google Docs</strong> — online word processing</li>
+          <li><strong>Gmail</strong> — email in the browser</li>
+          <li><strong>Instagram</strong> — social media platform</li>
+          <li><strong>This website</strong> — a personal portfolio</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon">⚙️</div>
+        <h3>Web Services</h3>
+        <p>
+          A web service is a machine-to-machine interface (API) that allows different
+          applications to communicate over the internet. It has no visual interface —
+          it sends and receives structured data (usually JSON or XML).
+        </p>
+        <ul class="examples">
+          <li><strong>Google Maps API</strong> — provides location data to other apps</li>
+          <li><strong>OpenWeather API</strong> — supplies weather data</li>
+          <li><strong>Stripe API</strong> — enables payments in apps</li>
+          <li><strong>Twitter/X API</strong> — exposes tweet data to developers</li>
+        </ul>
+      </div>
+    </div>
+
+    <table class="comparison-table reveal">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Web Application</th>
+          <th>Web Service</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Primary User</td><td>Humans (via browser)</td><td>Other software systems</td></tr>
+        <tr><td>Interface</td><td>Graphical (UI/UX)</td><td>Data only (API endpoints)</td></tr>
+        <tr><td>Communication</td><td>HTTP + HTML pages</td><td>HTTP + JSON / XML</td></tr>
+        <tr><td>Purpose</td><td>Task completion for users</td><td>Share data between applications</td></tr>
+        <tr><td>Example</td><td>Google Docs</td><td>Google Docs REST API</td></tr>
+        <tr><td>Requires coding?</td><td>Usually no (no-code tools)</td><td>Yes (for integration)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── PROJECTS (Task 2 showcase) ────────────────────────── -->
+<section id="projects">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-tag reveal">Portfolio</div>
+    <h2 class="section-title reveal">Selected Projects</h2>
+    <p class="section-sub reveal">Things I've built, researched, or thought deeply about.</p>
+
+    <div class="projects-grid">
+      <div class="project-card reveal">
+        <div class="project-img" role="img" aria-label="Screenshot of the Qalam notetaking application">📝</div>
+        <div class="project-body">
+          <h3>Qalam (قلم)</h3>
+          <p>A feature-rich Arabic-first notetaking desktop application built with React and Electron. Supports full RTL layout, rich text editing, and an amber-toned aesthetic.</p>
+          <div class="project-tags">
+            <span>React</span><span>Electron</span><span>RTL</span><span>Arabic UX</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" role="img" aria-label="Chart showing Kuwait Stock Exchange analysis">📊</div>
+        <div class="project-body">
+          <h3>KSE Investment Research</h3>
+          <p>In-depth analysis of Kuwait Stock Exchange companies — covering NBK, KFH, Zain, Mabanee, and more — with focus on dividend yield and long-term growth.</p>
+          <div class="project-tags">
+            <span>Finance</span><span>Research</span><span>KSE</span><span>Data</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-img" role="img" aria-label="Illustration representing IT project risk management presentation">🗂️</div>
+        <div class="project-body">
+          <h3>IT Risk Management Deck</h3>
+          <p>Academic presentation on IT project risk management, drawing from Schwalbe's textbook Chapter 11 — covering risk identification, assessment, and mitigation strategies.</p>
+          <div class="project-tags">
+            <span>IS Research</span><span>Academic</span><span>Risk</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── INTERACTIVE QUIZ (Task 3) ──────────────────────────── -->
+<section id="quiz">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-tag reveal">Task 3 — Interactive Content</div>
+    <h2 class="section-title reveal">Tech Knowledge Quiz</h2>
+    <p class="section-sub reveal">Test what you know about web technology, information systems, and the internet.</p>
+
+    <div class="quiz-wrap reveal">
+      <div id="quiz-game">
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quiz-bar" style="width:0%"></div>
+        </div>
+        <div class="quiz-counter" id="quiz-counter">Question 1 of 6</div>
+        <div class="quiz-q" id="quiz-question"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button id="quiz-next" onclick="nextQuestion()">Next Question →</button>
+      </div>
+      <div id="quiz-result">
+        <h3 id="result-score"></h3>
+        <p id="result-msg"></p>
+        <button id="quiz-restart" onclick="startQuiz()">Try Again</button>
+      </div>
+
+      <div class="quiz-note">
+        <strong style="color:var(--amber)">📋 Interactive Content (Task 3):</strong>
+        This quiz is built with vanilla JavaScript and covers topics from MISC 500. 
+        You can also embed a Google Form quiz by going to Google Forms → Share → Embed,
+        and pasting the iframe code into your website editor.
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── GOOGLE MAPS API (Task 6) ───────────────────────────── -->
+<section id="map-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-tag reveal">Task 6 — API Integration</div>
+    <h2 class="section-title reveal">Based in Kuwait</h2>
+    <p class="section-sub reveal">
+      Integrated using the <strong>Google Maps Embed API</strong> — no coding required.
+      Added via an HTML iframe widget, demonstrating how web services power everyday features.
+    </p>
+    <div class="map-wrap reveal">
+      <!-- Google Maps Embed API (Task 6) — no-code widget integration -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d222376.27710882928!2d47.7804!3d29.3759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fc536a7a3da1c63%3A0x680ee8c2c78b5e4f!2sKuwait!5e0!3m2!1sen!2skw!4v1714000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Google Map showing Kuwait City — API integration example"
+        aria-label="Interactive Google Map centered on Kuwait City, demonstrating Google Maps Embed API integration">
+      </iframe>
+      <div class="map-caption">Google Maps Embed API · Kuwait City, Kuwait · Integrated via no-code iframe widget</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── BLOG ───────────────────────────────────────────────── -->
+<section id="blog">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-tag reveal">Blog</div>
+    <h2 class="section-title reveal">Thoughts &amp; Writing</h2>
+    <p class="section-sub reveal">Notes on technology, investing, and information systems.</p>
+
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-date">April 2026 · Technology</div>
+        <h3>How No-Code Tools Are Democratizing the Web</h3>
+        <p>Once upon a time, building a website required knowing HTML, CSS, and JavaScript. Today, platforms like Wix, Webflow, and Google Sites have changed everything. Here's what that means for non-developers.</p>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-date">March 2026 · Investing</div>
+        <h3>Why I Look at Dividend Yield First When Researching KSE Stocks</h3>
+        <p>The Kuwait Stock Exchange has some genuinely undervalued dividend payers. After analyzing NBK, KFH, and Mabanee, here's the framework I use before buying anything long-term.</p>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-date">February 2026 · Design</div>
+        <h3>Building Qalam: Lessons from Making an Arabic-First App</h3>
+        <p>RTL support, amber aesthetics, and the challenge of making a notetaking app that feels at home in both Arabic and English. What I learned building Qalam from scratch.</p>
+      </div>
+      <div class="blog-card reveal">
+        <div class="blog-date">January 2026 · AI</div>
+        <h3>AI-Generated Images in Academic Projects: What You Need to Cite</h3>
+        <p>Using DALL·E or Adobe Firefly for your university project? Here's how to properly attribute AI-generated images and why it matters for academic integrity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- ── CONTACT ─────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-tag reveal" style="justify-content:center;">Get In Touch</div>
+    <h2 class="section-title reveal" style="text-align:center;">Let's connect.</h2>
+    <p class="section-sub reveal" style="text-align:center;margin-left:auto;margin-right:auto;">
+      Whether it's a collaboration, a question, or just a hello — my inbox is open.
+    </p>
+    <a href="mailto:your.email@ku.edu.kw" class="contact-email reveal">your.email@ku.edu.kw</a>
+    <div class="social-links reveal">
+      <a href="#" class="social-link" aria-label="GitHub profile">
+        <span>🐙</span> GitHub
+      </a>
+      <a href="#" class="social-link" aria-label="LinkedIn profile">
+        <span>💼</span> LinkedIn
+      </a>
+      <a href="#" class="social-link" aria-label="Twitter / X profile">
+        <span>✦</span> Twitter / X
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div>© 2026 Sayed Hussain — MISC 500 Term Project</div>
+  <div class="footer-credits">
+    <span>Built with: GitHub Pages (hosting) · Google Maps Embed API</span>
+    <span>Accessibility: Tested with Lighthouse · WAVE · aXe</span>
+    <span>AI Images: Adobe Firefly / DALL·E (cited in report)</span>
+  </div>
+</footer>
+
+<!-- ── QUIZ LOGIC ─────────────────────────────────────────── -->
+<script>
+const questions = [
+  {
+    q: "What is the main difference between a Web Application and a Web Service?",
+    opts: [
+      "Web apps are faster than web services",
+      "Web apps are designed for human users; web services are for machine-to-machine communication",
+      "Web services require a browser; web apps don't",
+      "They are exactly the same thing"
+    ],
+    correct: 1,
+    explain: "Web applications have a graphical interface for users (like Gmail), while web services are APIs that let systems exchange data (like the Google Maps API)."
+  },
+  {
+    q: "Which of the following is an example of a Web Service (API)?",
+    opts: ["Google Docs", "Instagram", "Stripe Payment API", "Wix website builder"],
+    correct: 2,
+    explain: "Stripe is an API (web service) that developers integrate into apps to process payments. The others are web applications with visual interfaces."
+  },
+  {
+    q: "What does 'no-code platform' mean?",
+    opts: [
+      "A platform with no functionality",
+      "A platform that lets you build apps or websites without writing code",
+      "A platform that only accepts code",
+      "A platform that removes code from your computer"
+    ],
+    correct: 1,
+    explain: "No-code platforms like Wix, WordPress, and Google Sites let non-developers build websites using drag-and-drop tools instead of writing HTML/CSS/JS."
+  },
+  {
+    q: "What does an API stand for?",
+    opts: [
+      "Automated Program Interface",
+      "Application Protocol Integration",
+      "Application Programming Interface",
+      "Advanced Page Interaction"
+    ],
+    correct: 2,
+    explain: "API stands for Application Programming Interface — a set of rules that lets different software communicate with each other."
+  },
+  {
+    q: "Which tool can you use to check if a website is accessible?",
+    opts: ["Microsoft Word", "Lighthouse", "Photoshop", "Google Translate"],
+    correct: 1,
+    explain: "Google Lighthouse is a browser tool that audits websites for accessibility, performance, and SEO. WAVE and aXe are also popular accessibility checkers."
+  },
+  {
+    q: "What format do most Web Services use to exchange data?",
+    opts: ["PDF", "PowerPoint", "JSON or XML", "MP4 video"],
+    correct: 2,
+    explain: "Most modern APIs return data in JSON (JavaScript Object Notation) format, which is lightweight and easy for both humans and machines to read."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function startQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quiz-game').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  document.getElementById('quiz-counter').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-bar').style.width = `${(current / questions.length) * 100}%`;
+
+  const fb = document.getElementById('quiz-feedback');
+  fb.className = 'quiz-feedback'; fb.textContent = '';
+
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = o;
+    btn.onclick = () => answer(i, btn);
+    opts.appendChild(btn);
+  });
+
+  document.getElementById('quiz-next').style.display = 'none';
+}
+
+function answer(idx, btn) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const allBtns = document.querySelectorAll('.quiz-opt');
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('quiz-feedback');
+  if (idx === q.correct) {
+    score++;
+    btn.classList.add('correct');
+    fb.textContent = '✓ Correct! ' + q.explain;
+    fb.className = 'quiz-feedback correct show';
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.correct].classList.add('correct');
+    fb.textContent = '✗ Not quite. ' + q.explain;
+    fb.className = 'quiz-feedback wrong show';
+  }
+  document.getElementById('quiz-next').style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-bar').style.width = '100%';
+  document.getElementById('quiz-game').style.display = 'none';
+  const res = document.getElementById('quiz-result');
+  res.style.display = 'block';
+  document.getElementById('result-score').textContent = `${score} / ${questions.length}`;
+  const msgs = [
+    'Keep studying — you'll get there!',
+    'Good effort — review the explanations and try again.',
+    'Solid! A bit more practice and you'll nail it.',
+    'Great job! You know your web tech.',
+    'Excellent! You really understand how the web works.',
+    'Perfect score! Outstanding. 🎉'
+  ];
+  document.getElementById('result-msg').textContent = msgs[score] || msgs[0];
+}
+
+startQuiz();
+
+// ── SCROLL REVEAL ───────────────────────────────────────── //
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+  { threshold: 0.12 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
